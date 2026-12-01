@@ -100,7 +100,7 @@ ssh -o ServerAliveInterval=30 -R 80:127.0.0.1:8765 nokey@localhost.run
 | 图片示例 | HTTP 200，2 条 `PENDING_REVIEW` | 币种、原文证据、记账主体或收付款方向 |
 | PRE-ALERT 邮件 | HTTP 200，1 条 `PENDING_REVIEW` | 解析了邮件及两份 PDF 附件。结果缺币种和可确认的收付方向 |
 
-PDF 示例账单 1 首次 OCR 成功，DeepSeek 回包缺少一个闭合括号，接口报 502。修复后用同一次真实 OCR 回包复跑解析、DeepSeek 提取和账单决策，返回了上表结果。`PENDING_REVIEW` 表示已得到处理结果，财务仍需确认表中列出的字段。
+`PENDING_REVIEW` 表示已得到处理结果，财务仍需确认表中列出的字段。
 
 仓库提供合成演示、页面截图和配置模板。原题文件、本地 `.env` 及含解析原文的 `.audit/` 只保存在本机。
 
