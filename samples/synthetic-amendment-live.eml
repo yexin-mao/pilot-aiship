@@ -1,0 +1,38 @@
+From: Destination Agent <destination@example.com>
+To: Origin Agent <origin@example.com>
+Subject: Change to DN-202609-001
+Date: Mon, 21 Sep 2026 10:00:00 +0800
+Message-ID: <demo-amendment-dn-202609-001@example.com>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="pilot-aiship-demo"
+X-Freight-Live-Smoke: 1
+
+--pilot-aiship-demo
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+请将 DN-202609-001 的 Handling Fee 由 USD 35 调整为 USD 40。
+仍由 Origin Agent 向 Destination Agent 付款。原账单见附件。
+
+--pilot-aiship-demo
+Content-Type: application/pdf
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="DN-202609-001.pdf"
+MIME-Version: 1.0
+
+JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2Jq
+CjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2Jq
+CjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIg
+NzkyXSAvUmVzb3VyY2VzIDw8IC9Gb250IDw8IC9GMSA0IDAgUiA+PiA+PiAvQ29udGVudHMgNSAw
+IFIgPj4KZW5kb2JqCjQgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNl
+Rm9udCAvSGVsdmV0aWNhID4+CmVuZG9iago1IDAgb2JqCjw8IC9MZW5ndGggMjI3ID4+CnN0cmVh
+bQpCVCAvRjEgMTkgVGYgNjUgNzU1IFRkIChEZWJpdCBOb3RlIEROLTIwMjYwOS0wMDEpIFRqIC9G
+MSAxMiBUZiAwIC0zOCBUZCAoRG9jdW1lbnQgRGF0ZTogMjAyNi0wOS0yMCkgVGogMCAtMjIgVGQg
+KElzc3VlcjogRGVzdGluYXRpb24gQWdlbnQpIFRqIDAgLTIyIFRkIChSZWNpcGllbnQ6IE9yaWdp
+biBBZ2VudCkgVGogMCAtNDUgVGQgKEhhbmRsaW5nIEZlZSAgIFVTRCAzNS4wMCAgIFBQKSBUaiBF
+VAplbmRzdHJlYW0KZW5kb2JqCnhyZWYKMCA2CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAw
+OSAwMDAwMCBuIAowMDAwMDAwMDU4IDAwMDAwIG4gCjAwMDAwMDAxMTUgMDAwMDAgbiAKMDAwMDAw
+MDI0MSAwMDAwMCBuIAowMDAwMDAwMzExIDAwMDAwIG4gCnRyYWlsZXIKPDwgL1NpemUgNiAvUm9v
+dCAxIDAgUiA+PgpzdGFydHhyZWYKNTg5CiUlRU9GCg==
+
+--pilot-aiship-demo--

@@ -1,0 +1,10 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+.venv/
+.audit/
+/笔试题AIAGENT/
+.pytest_cache/
+__pycache__/
+*.py[cod]

@@ -1,0 +1,23 @@
+[
+  {
+    "document_info": {
+      "document_type": "Debit Note",
+      "reference_no": "DN-202609-001",
+      "document_date": "2026-09-20"
+    },
+    "transaction_party": {
+      "issuer": "Destination Agent",
+      "recipient": "Origin Agent"
+    },
+    "charge_details": {
+      "charge_item": "Handling Charge",
+      "amount": 35.00,
+      "currency": "USD",
+      "payment_term": "PP"
+    },
+    "financial_attributes": {
+      "accounting_entity": "Origin Agent",
+      "posting_type": "AP"
+    }
+  }
+]

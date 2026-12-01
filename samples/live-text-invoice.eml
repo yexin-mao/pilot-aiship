@@ -1,0 +1,10 @@
+From: Destination Agent <destination@example.com>
+To: Origin Agent <origin@example.com>
+Subject: Synthetic freight invoice INV-VERIFY-001
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Invoice INV-VERIFY-001, dated 2026-09-20. This is a new invoice.
+Issuer: Destination Agent. Recipient: Origin Agent.
+Fee: Handling Fee. Amount: USD 25.00. Payment term: PP.
+Origin Agent must pay Destination Agent USD 25.00.

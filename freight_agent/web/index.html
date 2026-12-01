@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>航运账单助手</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">跳转到工作台</a>
+  <header class="app-bar">
+    <div class="app-bar-inner">
+      <span class="brand-mark" aria-hidden="true"><span></span></span>
+      <span class="app-name">航运账单助手</span>
+    </div>
+  </header>
+
+  <main id="workspace" class="workspace">
+    <div class="page-heading">
+      <div>
+        <h1>账单处理</h1>
+        <p>识别航运文件中的费用，核对原账单并生成可下载的处理结果。</p>
+      </div>
+      <button id="demo-button" class="button button-secondary" type="button">载入演示文件</button>
+    </div>
+
+    <div class="workspace-grid">
+      <section class="panel upload-panel" aria-labelledby="upload-title">
+        <div class="panel-heading">
+          <h2 id="upload-title">上传资料</h2>
+        </div>
+        <form id="process-form" novalidate>
+          <div class="field">
+            <label class="field-label" for="source-file">待处理文件</label>
+            <label id="source-drop" class="dropzone" for="source-file">
+              <input id="source-file" class="sr-only" type="file" required
+                accept=".eml,.pdf,.png,.jpg,.jpeg,.tif,.tiff,.xls,.xlsx,.doc,.docx" aria-describedby="source-help">
+              <span class="document-icon" aria-hidden="true"></span>
+              <span class="dropzone-action">选择或拖入文件</span>
+              <span id="source-help" class="dropzone-hint">EML、PDF、图片（JPG、PNG、TIFF）、Excel 或 Word</span>
+            </label>
+            <div id="source-selected" class="selected-file" hidden>
+              <div class="file-description">
+                <span id="source-name" class="file-name"></span>
+                <span id="source-size" class="file-size"></span>
+              </div>
+              <button id="source-clear" class="text-button" type="button" aria-label="移除待处理文件">移除</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="existing-file">已有账单 <span>可选</span></label>
+            <label id="existing-drop" class="dropzone dropzone-compact" for="existing-file">
+              <input id="existing-file" class="sr-only" type="file" accept=".json,application/json"
+                aria-describedby="existing-help">
+              <span class="dropzone-action">选择或拖入 JSON</span>
+              <span id="existing-help" class="dropzone-hint">用于匹配需要更新的原记录</span>
+            </label>
+            <div id="existing-selected" class="selected-file" hidden>
+              <div class="file-description">
+                <span id="existing-name" class="file-name"></span>
+                <span id="existing-size" class="file-size"></span>
+              </div>
+              <button id="existing-clear" class="text-button" type="button" aria-label="移除已有账单文件">移除</button>
+            </div>
+          </div>
+
+          <div id="upload-error" class="notice notice-error" role="alert" hidden></div>
+          <p id="upload-status" class="upload-status" role="status" hidden></p>
+          <button id="process-button" class="button button-primary process-button" type="submit">处理账单</button>
+        </form>
+      </section>
+
+      <section id="result-panel" class="panel result-panel" aria-labelledby="result-title" aria-busy="false">
+        <div class="panel-heading result-heading">
+          <div class="result-title-group">
+            <h2 id="result-title">处理结果</h2>
+            <span id="result-count" class="result-count" hidden></span>
+          </div>
+          <div class="result-actions">
+            <button id="download-button" class="button button-secondary button-small" type="button" hidden>下载 JSON</button>
+            <a id="audit-download" class="button button-secondary button-small" download hidden>下载原文记录</a>
+          </div>
+        </div>
+
+        <div id="result-empty" class="empty-state">
+          <div class="empty-illustration" aria-hidden="true"><span class="empty-paper"></span></div>
+          <h3 id="empty-title">等待处理账单</h3>
+          <p id="empty-description">处理完成后会显示每项费用、账单操作和判断依据。</p>
+        </div>
+        <div id="result-loading" class="empty-state" hidden>
+          <span class="spinner" aria-hidden="true"></span>
+          <h3>正在处理</h3>
+          <p>正在读取单据、识别费用并匹配已有账单。</p>
+        </div>
+
+        <div id="result-content" hidden>
+          <div class="table-wrap">
+            <table class="result-table">
+              <caption class="sr-only">费用处理结果</caption>
+              <thead>
+                <tr>
+                  <th scope="col">处理操作 <code>operation</code></th>
+                  <th scope="col">单据号 <code>reference_no</code></th>
+                  <th scope="col">费用名称 <code>charge_item</code></th>
+                  <th scope="col" class="numeric">金额与币种 <code>amount / currency</code></th>
+                  <th scope="col">应收应付 <code>posting_type</code></th>
+                </tr>
+              </thead>
+              <tbody id="result-rows"></tbody>
+            </table>
+          </div>
+          <section id="result-detail" class="result-detail" aria-labelledby="detail-title" hidden>
+            <h3 id="detail-title">处理详情</h3>
+            <section class="detail-section detail-operation">
+              <h4>处理操作 <code>operation</code></h4>
+              <span id="detail-operation"></span>
+            </section>
+            <section class="detail-section">
+              <h4>单据信息 <code>document_info</code></h4>
+              <dl id="detail-document" class="detail-fields"></dl>
+            </section>
+            <section class="detail-section">
+              <h4>交易双方 <code>transaction_party</code></h4>
+              <dl id="detail-party" class="detail-fields"></dl>
+            </section>
+            <section class="detail-section">
+              <h4>费用明细 <code>charge_details</code></h4>
+              <dl id="detail-charge" class="detail-fields"></dl>
+            </section>
+            <section class="detail-section">
+              <h4>财务属性 <code>financial_attributes</code></h4>
+              <dl id="detail-financial" class="detail-fields"></dl>
+            </section>
+            <section id="audit-section" class="detail-section" hidden>
+              <h4>审计记录 <code>audit_trail.ai_reasoning</code></h4>
+              <ul id="detail-audit" class="audit-list"></ul>
+            </section>
+          </section>
+        </div>
+        <span id="result-announcement" class="sr-only" role="status"></span>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
